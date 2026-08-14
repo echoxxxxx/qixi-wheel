@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#1c1038">
-<title>七夕大转盘 · 甜蜜抽奖</title>
+<title>缘禧黄金 · 七夕大转盘</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💝</text></svg>">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -30,11 +30,16 @@
   .milkyway{position:fixed;left:-20%;top:-10%;width:150%;height:55%;transform:rotate(16deg);z-index:0;pointer-events:none;
     background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.6px),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);
     background-size:11px 11px,17px 17px;background-position:0 0,5px 8px;opacity:.5}
-  /* 月亮 */
+  /* 月亮（用蒙版裁出月牙，缺口透明、与夜空融为一体） */
   .moon{position:fixed;top:5.5%;right:8%;width:76px;height:76px;border-radius:50%;z-index:0;pointer-events:none;
     background:radial-gradient(circle at 62% 40%,#fff8d6,#ffe28a);
-    box-shadow:0 0 44px 12px rgba(255,236,150,.5)}
-  .moon::after{content:'';position:absolute;left:-14px;top:-12px;width:70px;height:70px;border-radius:50%;background:#1a0f34}
+    box-shadow:0 0 44px 12px rgba(255,236,150,.5);
+    -webkit-mask-image:radial-gradient(circle at 30% 32%,rgba(0,0,0,0) 48%,#000 49%);
+    mask-image:radial-gradient(circle at 30% 32%,rgba(0,0,0,0) 48%,#000 49%)}
+  /* 牛郎织女相会（夜空剪影） */
+  .qixi-couple{position:fixed;top:2px;left:3%;width:62%;max-width:460px;aspect-ratio:460/104;z-index:0;pointer-events:none}
+  .qixi-couple .cs{animation:csTwinkle 2.8s ease-in-out infinite}
+  @keyframes csTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
   /* 云 */
   .cloud{position:fixed;z-index:0;pointer-events:none;border-radius:999px;
     background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.5) 40%,rgba(255,255,255,0) 70%);
@@ -84,6 +89,14 @@
   .title .h-heart{font-size:30px;filter:drop-shadow(0 2px 6px rgba(255,90,150,.7));animation:beat 1.2s ease-in-out infinite}
   @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.28)}}
   .subtitle{margin-top:10px;font-size:15px;letter-spacing:3px;color:#ffd9a8;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+  /* 店铺品牌名 */
+  .brand{margin:0 0 6px;font-size:21px;font-weight:900;letter-spacing:7px;
+    background:linear-gradient(180deg,#fff3c4 10%,#ffd54a 45%,#f5a623 70%,#c77b1e 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,.5));
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .brand .bs{font-size:15px;letter-spacing:0;opacity:.95}
+  .brand::before,.brand::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,214,120,.9),transparent)}
 
   /* 转盘 */
   .wheel-wrap{
@@ -166,6 +179,12 @@
     .title{font-size:36px}
     .wheel-wrap{margin-top:16px}
   }
+  /* 窄屏：缩小标题与品牌字号，避免折行 */
+  @media (max-width:430px){
+    .title{font-size:38px;letter-spacing:5px}
+    .title .h-heart{font-size:24px}
+    .brand{font-size:19px;letter-spacing:6px}
+  }
 </style>
 </head>
 <body>
@@ -174,6 +193,46 @@
   <div class="stars" id="stars"></div>
   <div class="milkyway"></div>
   <div class="moon"></div>
+
+  <!-- 牛郎织女相会（夜空剪影） -->
+  <svg class="qixi-couple" viewBox="0 0 460 104" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffd9e8" stop-opacity=".75"/>
+        <stop offset="100%" stop-color="#ffd9e8" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="230" cy="46" r="52" fill="url(#cg)"/>
+    <!-- 银河金弧（相会之念） -->
+    <path d="M76 74 Q230 12 384 74" fill="none" stroke="rgba(255,224,150,.55)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <!-- 织女（左，面向右） -->
+    <g transform="translate(92,66)" fill="rgba(20,9,42,.92)">
+      <circle cx="0" cy="-17" r="7.5"/>
+      <path d="M-11,0 Q-11,-14 0,-20 L11,-14 L11,0 Z"/>
+      <path d="M-6,3 L-14,32 L-7,32 L-1,11 Z"/>
+      <path d="M6,3 L14,32 L7,32 L1,11 Z"/>
+      <path d="M-8,-3 Q0,-11 9,-3" stroke="rgba(20,9,42,.92)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 牛郎（右，面向左） -->
+    <g transform="translate(368,66)" fill="rgba(20,9,42,.92)">
+      <circle cx="0" cy="-17" r="8"/>
+      <path d="M-11,0 Q-11,-14 0,-20 L11,-14 L11,0 Z"/>
+      <path d="M-8,3 L-6,32 L1,32 L1,7 Z"/>
+      <path d="M3,3 L5,32 L12,32 L9,3 Z"/>
+      <path d="M-9,-3 Q-1,-11 8,-3" stroke="rgba(20,9,42,.92)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 相连爱心 -->
+    <g transform="translate(230,78)">
+      <path d="M0,7 C-8,0 -14,-4 -9,-11 C-4,-14 0,-10 0,-8 C0,-10 4,-14 9,-11 C14,-4 8,0 0,7 Z" fill="#ff7aa2"/>
+    </g>
+    <!-- 星点 -->
+    <circle class="cs" cx="170" cy="26" r="1.8" fill="#ffe9a3"/>
+    <circle class="cs" cx="292" cy="20" r="2" fill="#ffffff" style="animation-delay:.6s"/>
+    <circle class="cs" cx="230" cy="90" r="1.5" fill="#ffd9e8" style="animation-delay:1.1s"/>
+    <circle class="cs" cx="70" cy="18" r="1.4" fill="#ffffff" style="animation-delay:.4s"/>
+    <circle class="cs" cx="392" cy="16" r="1.6" fill="#ffe9a3" style="animation-delay:.9s"/>
+  </svg>
+
   <div class="cloud cloud1"></div>
   <div class="cloud cloud2"></div>
   <div class="cloud cloud3"></div>
@@ -218,6 +277,7 @@
 
   <!-- 主体 -->
   <div class="page">
+    <p class="brand"><span class="bs">✦</span>缘禧黄金<span class="bs">✦</span></p>
     <h1 class="title"><span class="h-heart">💗</span>七夕大转盘<span class="h-heart">💗</span></h1>
     <p class="subtitle">甜蜜七夕 · 好运相随</p>
 
@@ -231,7 +291,7 @@
     </div>
 
     <p class="hint">点击转盘中央按钮，好运带回家 ✨</p>
-    <p class="footer">本活动最终解释权归商家所有 · 七夕节快乐</p>
+    <p class="footer">缘禧黄金 · 本活动最终解释权归商家所有 · 七夕节快乐</p>
   </div>
 
   <!-- 中奖弹窗 -->
@@ -243,7 +303,7 @@
       <h2>恭喜中奖！</h2>
       <p class="modal-prize-name" id="mName">一等奖</p>
       <p class="modal-prize-desc" id="mDesc">工费6折</p>
-      <p class="modal-note">请向工作人员出示本页面领取奖品<br>祝您七夕快乐，甜甜蜜蜜 ❤️</p>
+      <p class="modal-note">缘禧黄金 · 请向工作人员出示本页面领取奖品<br>祝您七夕快乐，甜甜蜜蜜 ❤️</p>
       <button class="modal-btn" id="modalAgain">再抽一次</button>
     </div>
   </div>
