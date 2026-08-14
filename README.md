@@ -15,33 +15,37 @@
 | `index.html` | 抽奖页面（单文件，含全部样式/逻辑） |
 | `server.js` | 本地静态服务器（Node.js） |
 | `start_server.bat` | 双击即可启动服务器 |
-| `qrcode.png` | 微信扫码二维码（当前指向本机局域网地址） |
+| `qrcode.png` | 微信扫码二维码（当前指向公网链接 `https://echoxxxxx.github.io/qixi-wheel/`） |
 
-## 快速开始（局域网 + 微信扫码）
+## 快速开始（微信扫码，永久链接）
 
-1. **启动服务器**：双击 `start_server.bat`，或命令行运行 `node server.js`
-2. 电脑上预览：浏览器打开 `http://localhost:8000/`
-3. **手机访问**：
-   - 手机连接 **与电脑同一个 WiFi**
-   - 打开 `qrcode.png`（在电脑上双击图片查看），用 **微信「扫一扫」** 即可进入
-   - 若无法访问，是电脑防火墙拦截了 8000 端口：首次启动时若弹出防火墙提示请选择「允许访问」，或在「控制面板 → Windows 防火墙」中放行 8000 端口
+页面已部署到 **GitHub Pages**，公网地址：
 
-> 地址基于本机局域网 IP `192.168.2.23:8000`。**IP 变化后**（路由器重启/换网络）需重新生成二维码，方法见下方「重新生成二维码」。
+```
+https://echoxxxxx.github.io/qixi-wheel/
+```
 
-## 部署到公网（可选，更稳定）
+**直接打开 `qrcode.png`，用微信「扫一扫」即可进入**（任何人、任何网络都能扫，无需同一 WiFi）。
 
-页面是纯静态文件，可上传到任意静态托管平台拿到 HTTPS 链接，之后任何人（不限同一 WiFi）都能扫码：
+本地备用方式（可选）：
+1. 双击 `start_server.bat` 启动本地服务器
+2. 电脑预览 `http://localhost:8000/`
+3. 手机连同一 WiFi 访问局域网地址（此时用旧二维码，公网二维码仍指向云端）
 
-- GitHub Pages / Vercel / Netlify / 腾讯云 COS / 阿里云 OSS 等，把 `index.html` 传上去即可
-- 拿到公网链接后，重新生成二维码指向该链接（见下）
+## 部署信息
+
+已部署到 **GitHub Pages**（免费、HTTPS、永久链接），源仓库：`github.com/echoxxxxx/qixi-wheel`。
+每次修改 `index.html` 后提交推送到 `main` 分支，页面会自动更新（约 1 分钟）。
+
+> 提示：GitHub Pages 域名在国内部分网络下偶尔较慢，若活动当天发现加载不稳，可考虑改用国内静态托管（腾讯云 COS / 阿里云 OSS，需备案域名），或回退到本页的局域网方案。
 
 ## 重新生成二维码
 
-需要 Node.js。在任意目录执行：
+需要 Node.js。在任意目录执行（把地址换成你的链接）：
 
 ```bash
 npm install qrcode
-node -e "require('qrcode').toFile('qrcode.png','http://你的地址:8000/',{width:640,margin:3})"
+node -e "require('qrcode').toFile('qrcode.png','https://你的链接/',{width:640,margin:3})"
 ```
 
 ## 抽奖机制（已通过验证）
